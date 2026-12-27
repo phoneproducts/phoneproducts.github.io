@@ -43,11 +43,11 @@
     return null;
   }
   function deliveryText(p) {
-    var a = p.delivery_min || cfgGet('shipping.eta', '');
-    var b = p.delivery_max || '';
+    var a = p.delivery_min, b = p.delivery_max;
     if (b && a && a !== b) return 'אספקה ' + a + ' עד ' + b + ' ימי עסקים';
     if (a) return 'אספקה ' + a + ' ימי עסקים';
-    return '';
+    var eta = cfgGet('shipping.eta', '');
+    return eta ? 'אספקה ' + eta : '';
   }
   function hasVariants(p) {
     return !!(p && p.colors && p.colors.length && p.models && p.models.length);
