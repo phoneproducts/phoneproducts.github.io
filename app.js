@@ -42,6 +42,19 @@
     for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
     return null;
   }
+  function colorImage(p, colorName) {
+    if (p && p.colorImages && colorName && p.colorImages[colorName]) return p.colorImages[colorName];
+    return p ? p.img : '';
+  }
+  function paintColorImage(pid, colorName) {
+    var p = productById(pid);
+    var img = document.getElementById('pimg-' + pid);
+    if (!p || !img) return;
+    var src = colorImage(p, colorName);
+    if (!src || img.getAttribute('src') === src) return;
+    img.setAttribute('src', src);
+    img.setAttribute('alt', colorName ? (p.name + ' בצבע ' + colorName) : (p.alt || p.name));
+  }
   function deliveryText(p) {
     var a = p.delivery_min, b = p.delivery_max;
     if (b && a && a !== b) return 'אספקה ' + a + ' עד ' + b + ' ימי עסקים';
@@ -124,7 +137,7 @@
     return '<section class="view" id="view-' + esc(p.id) + '" data-title="' + esc(p.name) + ' · ' + esc(money(p.price)) + ' | ' + esc(SHOP.name || '') + '">' +
       '<main class="product wrap">' +
         '<a class="back" href="#home">→ חזרה לכל המוצרים</a>' +
-        '<div class="photo"><img src="' + esc(p.img) + '" alt="' + esc(p.alt || p.name) + '" width="600" height="600"></div>' +
+        '<div class="photo"><img id="pimg-' + esc(p.id) + '" src="' + esc(p.img) + '" alt="' + esc(p.alt || p.name) + '" width="600" height="600"></div>' +
         '<h1>' + esc(p.name) + '</h1>' +
         '<div class="price-row"><span class="price">' + esc(money(p.price)) + '</span>' + prev + '</div>' +
         '<p class="short">' + esc(p.short) + '</p>' +
@@ -556,6 +569,7 @@
     var pid = t.getAttribute('data-vcolor') || t.getAttribute('data-vmodel');
     if (!pid) return;
     if (t.value) t.removeAttribute('aria-invalid');
+    if (t.getAttribute('data-vcolor')) paintColorImage(pid, t.value);
     syncVariant(pid);
   });
 
