@@ -46,7 +46,7 @@ window.SHOP = {
       short: "סיליקון רך במרקם קטיפתי עם טבעת מגנט, באחד עשר צבעים.", long: [], note: "",
       img: "img-v2-case-magsafe-silicone.jpg", alt: "כיסוי סיליקון נוזלי מגנטי",
       colors: ["שחור", "כתום", "סגול", "ורוד עתיק", "כחול כהה", "ורוד", "לבן", "סגול דובדבן", "תכלת", "ורוד פיטאיה", "אפור אבן"],
-      colorImages: {"שחור": "img-cc-case-magsafe-silicone-1.jpg", "כתום": "img-cc-case-magsafe-silicone-2.jpg", "סגול": "img-cc-case-magsafe-silicone-3.jpg", "ורוד עתיק": "img-cc-case-magsafe-silicone-4.jpg", "כחול כהה": "img-cc-case-magsafe-silicone-5.jpg", "ורוד": "img-cc-case-magsafe-silicone-6.jpg", "לבן": "img-cc-case-magsafe-silicone-7.jpg", "סגול דובדבן": "img-cc-case-magsafe-silicone-8.jpg", "תכלת": "img-cc-case-magsafe-silicone-9.jpg", "ורוד פיטאיה": "img-cc-case-magsafe-silicone-10.jpg", "אפור אבן": "img-cc-case-magsafe-silicone-11.jpg"},
+      colorImages: {"שחור": "img-cd-case-magsafe-silicone-1.jpg", "כתום": "img-cd-case-magsafe-silicone-2.jpg", "סגול": "img-cd-case-magsafe-silicone-3.jpg", "ורוד עתיק": "img-cd-case-magsafe-silicone-4.jpg", "כחול כהה": "img-cd-case-magsafe-silicone-5.jpg", "ורוד": "img-cd-case-magsafe-silicone-6.jpg", "לבן": "img-cd-case-magsafe-silicone-7.jpg", "סגול דובדבן": "img-cd-case-magsafe-silicone-8.jpg", "תכלת": "img-cd-case-magsafe-silicone-9.jpg", "ורוד פיטאיה": "img-cd-case-magsafe-silicone-10.jpg", "אפור אבן": "img-cd-case-magsafe-silicone-11.jpg"},
       models: ["iPhone 13", "iPhone 14", "iPhone 15", "iPhone 16", "iPhone 17", "iPhone 17 Pro Max"],
     },
     { id: "case-armor-stand", name: "כיסוי מגן עם מעמד", price: 59, prevPrice: 0, category: "כיסויים",
