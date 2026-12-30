@@ -6,7 +6,7 @@ window.SHOP = {
   phoneDisplay: "054-498-8818",
   email: "",
 
-  sale: { on: true, strip: "משלוח חינם בכל הארץ · אספקה 9 עד 20 ימי עסקים", pill: "מחירי השקה", badge: "", endsText: "" },
+  sale: { on: true, strip: "מבצע סוף שנה · משלוח חינם בכל הארץ", pill: "מחירי השקה", badge: "", endsText: "14.1" },
   shipping: {
     free: true,
     short: "משלוח חינם",
