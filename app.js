@@ -172,6 +172,19 @@
     if (t.accent) r.setProperty('--accent-soft', '#fdeeeb');
   }
 
+  // Sale end date: "D.M" or "D.M.YYYY". Without a year it uses the current year,
+  // rolling forward a year when that date already passed long ago.
+  function parseSaleEnd(txt) {
+    if (!txt) return null;
+    var m = String(txt).trim().match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?$/);
+    if (!m) return null;
+    var d = +m[1], mo = +m[2], y = m[3] ? +m[3] : new Date().getFullYear();
+    if (y < 100) y += 2000;
+    var end = new Date(y, mo - 1, d, 23, 59, 59, 999);
+    if (!m[3] && end.getTime() < Date.now() - 86400000 * 180) end = new Date(y + 1, mo - 1, d, 23, 59, 59, 999);
+    return end;
+  }
+
   function paintChrome() {
     document.title = (SHOP.name || 'חנות') + (SHOP.tagline ? ' — ' + SHOP.tagline : '');
     var v = document.getElementById('view-home');
@@ -180,8 +193,12 @@
     var strip = document.getElementById('salestrip');
     var stripText = document.getElementById('salestrip-text');
     if (strip && stripText) {
-      if (SHOP.sale && SHOP.sale.on && SHOP.sale.strip) { stripText.textContent = SHOP.sale.strip; strip.hidden = false; }
-      else strip.hidden = true;
+      var saleEnd = parseSaleEnd(SHOP.sale && SHOP.sale.endsText);
+      var saleLive = !!(SHOP.sale && SHOP.sale.on && SHOP.sale.strip) && (!saleEnd || saleEnd.getTime() > Date.now());
+      if (saleLive) {
+        stripText.textContent = SHOP.sale.strip + (saleEnd ? ' \u00b7 \u05e2\u05d3 ' + SHOP.sale.endsText : '');
+        strip.hidden = false;
+      } else strip.hidden = true;
     }
     var bn = document.getElementById('brand-name'); if (bn) bn.textContent = SHOP.name || 'חנות';
     var fn = document.getElementById('foot-name'); if (fn) fn.textContent = SHOP.name || 'חנות';
